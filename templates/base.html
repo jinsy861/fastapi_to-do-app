@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Task Manager</title>
+  <style>
+    body { font-family: Arial; margin: 20px; background: #f7f7f7; }
+    .container { max-width: 600px; margin: auto; background: white; padding: 20px; border-radius: 10px; }
+    a { text-decoration: none; margin: 5px; display: inline-block; }
+    button { padding: 5px 10px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📋 Task Manager</h1>
+    <nav>
+      <a href="/">Home</a> |
+      <a href="/add">Add Task</a> |
+      <a href="/view">View Tasks</a>
+    </nav>
+    <hr>
+    {% block content %}{% endblock %}
+  </div>
+</body>
+</html>
+

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Add Task</h2>
+<form method="post">
+  <label>Title:</label><br>
+  <input type="text" name="title" required><br><br>
+
+  <label>Description:</label><br>
+  <textarea name="description"></textarea><br><br>
+
+  <label>Due Date:</label><br>
+  <input type="date" name="due_date"><br><br>
+
+  <label>Category:</label><br>
+  <select name="category">
+    <option value="General">General</option>
+    <option value="Work">Work</option>
+    <option value="Personal">Personal</option>
+    <option value="Study">Study</option>
+  </select><br><br>
+
+  <label>Priority:</label><br>
+  <input type="number" name="priority" min="1" max="5" value="1"><br><br>
+
+  <button type="submit">Add Task</button>
+</form>
+{% endblock %}

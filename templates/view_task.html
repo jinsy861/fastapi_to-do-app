@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>All Tasks</h2>
+
+<!-- Filter by category -->
+<form method="get" action="/view">
+  <label>Filter by Category:</label>
+  <select name="category" onchange="this.form.submit()">
+    <option value="" {% if not selected_category %}selected{% endif %}>All</option>
+    <option value="Work" {% if selected_category == "Work" %}selected{% endif %}>Work</option>
+    <option value="Personal" {% if selected_category == "Personal" %}selected{% endif %}>Personal</option>
+    <option value="Study" {% if selected_category == "Study" %}selected{% endif %}>Study</option>
+    <option value="General" {% if selected_category == "General" %}selected{% endif %}>General</option>
+  </select>
+</form>
+
+<br>
+
+<table border="1" cellpadding="5" cellspacing="0">
+  <tr>
+    <th>Title</th>
+    <th>Description</th>
+    <th>Due Date</th>
+    <th>Category</th>
+    <th>Priority</th>
+    <th>Status</th>
+    <th>Actions</th>
+  </tr>
+  {% for task in tasks %}
+  <tr>
+    <td>{{ task.title }}</td>
+    <td>{{ task.description }}</td>
+    <td>{{ task.due_date }}</td>
+    <td>{{ task.category }}</td>
+    <td>{{ task.priority }}</td>
+    <td>{{ task.status() }}</td>
+    <td>
+      <a href="/update/{{ task.title }}">✏️ Edit</a> |
+      <a href="/delete/{{ task.title }}">🗑 Delete</a> |
+      <a href="/complete/{{ task.title }}">✅ Complete</a>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

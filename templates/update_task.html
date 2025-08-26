@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Update Task</h2>
+<form method="post">
+  <label>Title:</label><br>
+  <input type="text" name="new_title" value="{{ task.title }}" required><br><br>
+
+  <label>Description:</label><br>
+  <textarea name="description">{{ task.description }}</textarea><br><br>
+
+  <label>Due Date:</label><br>
+  <input type="date" name="due_date" value="{{ task.due_date }}"><br><br>
+
+  <label>Category:</label><br>
+  <select name="category">
+    <option value="General" {% if task.category == "General" %}selected{% endif %}>General</option>
+    <option value="Work" {% if task.category == "Work" %}selected{% endif %}>Work</option>
+    <option value="Personal" {% if task.category == "Personal" %}selected{% endif %}>Personal</option>
+    <option value="Study" {% if task.category == "Study" %}selected{% endif %}>Study</option>
+  </select><br><br>
+
+  <label>Priority:</label><br>
+  <input type="number" name="priority" min="1" max="5" value="{{ task.priority }}"><br><br>
+
+  <button type="submit">Update Task</button>
+</form>
+{% endblock %}
